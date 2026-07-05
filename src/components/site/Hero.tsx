@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { FiPhone, FiArrowRight } from "react-icons/fi";
 import heroImg from "@/assets/hero.jpg";
 
 export function Hero() {
@@ -70,26 +69,6 @@ export function Hero() {
             friendly service, and prices your driveway will love.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
-            <a
-              href="tel:+15594675555"
-              className="group inline-flex items-center gap-3 rounded-full bg-navy text-white px-7 py-4 font-semibold shadow-[var(--shadow-glow)] hover:scale-105 transition-transform"
-            >
-              <FiPhone className="text-lg" /> Call Now
-            </a>
-            <a
-              href="#pricing"
-              className="group inline-flex items-center gap-2 rounded-full glass border border-white/70 text-navy px-7 py-4 font-semibold hover:bg-white transition-colors"
-            >
-              View Pricing
-              <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </a>
-          </motion.div>
         </div>
       </div>
 
