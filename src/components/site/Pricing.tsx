@@ -1,6 +1,66 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { FiCheck } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiCheckCircle,
+  FiClock,
+  FiCloudRain,
+  FiDisc,
+  FiDroplet,
+  FiShield,
+  FiStar,
+  FiTool,
+  FiTruck,
+  FiUsers,
+  FiWind,
+  FiZap,
+} from "react-icons/fi";
+import type { IconType } from "react-icons";
 import { useState } from "react";
+
+type PricingTier = {
+  name: string;
+  price: number;
+  details: string[];
+  highlight?: boolean;
+  note?: string;
+};
+
+type ServiceCategory = {
+  id: string;
+  label: string;
+  description: string;
+};
+
+type PricingTierCardProps = {
+  t: PricingTier;
+  i: number;
+  label: string;
+};
+
+type ServiceSidebarProps = {
+  categories: ServiceCategory[];
+  activeCategory: string;
+  onSelectCategory: (categoryId: string) => void;
+};
+
+function getServiceIcon(detail: string): IconType {
+  const normalized = detail.toLowerCase();
+
+  if (normalized.includes("wash")) return FiDroplet;
+  if (normalized.includes("foam")) return FiCloudRain;
+  if (normalized.includes("rinse")) return FiWind;
+  if (normalized.includes("protect") || normalized.includes("rain-x")) return FiShield;
+  if (normalized.includes("wheel") || normalized.includes("tire")) return FiDisc;
+  if (normalized.includes("under carriage")) return FiTruck;
+  if (normalized.includes("dry")) return FiZap;
+  if (normalized.includes("detail") || normalized.includes("premium")) return FiStar;
+  if (normalized.includes("plan") || normalized.includes("monthly")) return FiCalendar;
+  if (normalized.includes("per week") || normalized.includes("2x") || normalized.includes("1x")) return FiClock;
+  if (normalized.includes("2 cars") || normalized.includes("cars")) return FiUsers;
+  if (normalized.includes("prep") || normalized.includes("bugs")) return FiTool;
+
+  return FiCheckCircle;
+}
 
 const serviceCategories = [
   { id: "express", label: "Express Wash", description: "Exterior wash packages" },
@@ -15,12 +75,12 @@ const serviceCategories = [
 const tiers = [
   {
     name: "Silver",
-    price: 7,
+    price: 9,
     details: ["Exterior Wash", "Clear Coat Protectant", "Spot Free Rinse"],
   },
   {
     name: "Gold",
-    price: 10,
+    price: 13,
     details: [
       "Exterior Wash",
       "Triple Foam",
@@ -32,7 +92,7 @@ const tiers = [
   },
   {
     name: "Platinum",
-    price: 12,
+    price: 15,
     details: [
       "Exterior Wash",
       "Triple Foam",
@@ -146,7 +206,7 @@ const additionalServices = [
   },
 ];
 
-function PricingTierCard({ t, i, label }) {
+function PricingTierCard({ t, i, label }: PricingTierCardProps) {
   return (
     <motion.div
       key={t.name}
@@ -155,14 +215,14 @@ function PricingTierCard({ t, i, label }) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: i * 0.1 }}
       whileHover={{ y: -10 }}
-      className={`relative min-w-[250px] sm:min-w-[280px] md:min-w-0 snap-start rounded-3xl p-6 md:p-8 transition-all ${
+      className={`relative rounded-3xl p-6 md:p-8 transition-all ${
         t.highlight
           ? "bg-navy text-white shadow-[var(--shadow-glow)]"
           : "bg-card border border-border shadow-[var(--shadow-card)]"
       }`}
     >
-      <h3 className={`text-lg font-semibold ${t.highlight ? "text-white/80" : "text-muted-foreground"}`}>
-        {label}
+      <h3 className={`text-lg font-bold uppercase tracking-wide ${t.highlight ? "text-white" : "text-navy"}`}>
+        {t.name}
       </h3>
       <div className="mt-4 flex items-baseline gap-1">
         <span className={`text-5xl font-extrabold ${t.highlight ? "text-white" : "text-navy"}`}>
@@ -172,10 +232,6 @@ function PricingTierCard({ t, i, label }) {
           {label.includes("Monthly") ? "/month" : "/wash"}
         </span>
       </div>
-
-      <div className={`text-xs font-semibold uppercase tracking-widest mt-2 ${t.highlight ? "text-white/70" : "text-muted-foreground"}`}>
-        {t.name}
-      </div>
       {t.note && (
         <div className={`text-xs mt-1 ${t.highlight ? "text-white/70" : "text-muted-foreground"}`}>
           {t.note}
@@ -183,18 +239,20 @@ function PricingTierCard({ t, i, label }) {
       )}
 
       <ul className="mt-6 space-y-2">
-        {t.details.map((d) => (
-          <li key={d} className="flex items-start gap-3 text-xs">
-            <span
-              className={`mt-0.5 flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center ${
-                t.highlight ? "bg-white/15 text-white" : "bg-aqua/20 text-navy"
-              }`}
-            >
-              <FiCheck className="text-xs" />
-            </span>
-            <span className={t.highlight ? "text-white/90" : "text-foreground/80"}>{d}</span>
-          </li>
-        ))}
+        {t.details.map((d) => {
+          const ServiceIcon = getServiceIcon(d);
+
+          return (
+            <li key={d} className="flex items-start gap-2.5 text-xs">
+              <ServiceIcon
+                className={`mt-0.5 flex-shrink-0 text-[13px] ${
+                  t.highlight ? "text-white/90" : "text-navy/80"
+                }`}
+              />
+              <span className={t.highlight ? "text-white/90" : "text-foreground/80"}>{d}</span>
+            </li>
+          );
+        })}
       </ul>
 
       <a
@@ -211,14 +269,14 @@ function PricingTierCard({ t, i, label }) {
   );
 }
 
-function ServiceSidebar({ categories, activeCategory, onSelectCategory }) {
+function ServiceSidebar({ categories, activeCategory, onSelectCategory }: ServiceSidebarProps) {
   return (
-    <div className="flex md:block gap-2 md:space-y-2 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
+    <div className="hidden md:block md:space-y-2">
       {categories.map((cat) => (
         <button
           key={cat.id}
           onClick={() => onSelectCategory(cat.id)}
-          className={`flex-shrink-0 min-w-[170px] md:min-w-0 md:w-full text-left p-3 rounded-lg transition-all ${
+          className={`w-full text-left p-3 rounded-lg transition-all ${
             activeCategory === cat.id
               ? "bg-navy text-white shadow-[var(--shadow-card)]"
               : "bg-card text-navy hover:bg-card/80"
@@ -242,7 +300,7 @@ export function Pricing() {
       case "express":
         return (
           <>
-            <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible md:pb-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {tiers.map((t, i) => (
                 <PricingTierCard key={t.name} t={t} i={i} label="Express Wash" />
               ))}
@@ -255,7 +313,7 @@ export function Pricing() {
       case "touchless":
         return (
           <>
-            <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory md:grid md:grid-cols-2 md:overflow-visible md:pb-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4">
               {touchlessTiers.map((t, i) => (
                 <PricingTierCard key={t.name} t={t} i={i} label="Touchless Wash" />
               ))}
@@ -267,7 +325,7 @@ export function Pricing() {
         );
       case "hand":
         return (
-          <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory md:grid md:grid-cols-2 md:overflow-visible md:pb-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4">
             {handWashTiers.map((t, i) => (
               <PricingTierCard key={t.name} t={t} i={i} label="Hand Wash" />
             ))}
@@ -276,7 +334,7 @@ export function Pricing() {
       case "monthly-hand":
         return (
           <>
-            <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory md:grid md:grid-cols-2 md:overflow-visible md:pb-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4">
               {monthlyHandTiers.map((t, i) => (
                 <PricingTierCard key={t.name} t={t} i={i} label="Monthly Hand Wash" />
               ))}
@@ -288,7 +346,7 @@ export function Pricing() {
         );
       case "monthly-unlimited":
         return (
-          <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible md:pb-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {monthlyUnlimitedTiers.map((t, i) => (
               <PricingTierCard key={t.name} t={t} i={i} label="Monthly Unlimited" />
             ))}
@@ -296,7 +354,7 @@ export function Pricing() {
         );
       case "his-her":
         return (
-          <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory md:grid md:grid-cols-2 md:overflow-visible md:pb-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4">
             {hisHerTiers.map((t, i) => (
               <PricingTierCard key={t.name} t={t} i={i} label="Monthly His/Her" />
             ))}
@@ -344,6 +402,24 @@ export function Pricing() {
             No hidden fees. No memberships required. Just great washes at fair prices.
           </p>
         </motion.div>
+
+        <div className="mt-10 md:hidden">
+          <label htmlFor="pricing-category" className="block text-sm font-semibold text-navy mb-2">
+            Choose Service Category
+          </label>
+          <select
+            id="pricing-category"
+            value={activeCategory}
+            onChange={(e) => setActiveCategory(e.target.value)}
+            className="w-full rounded-xl border border-border bg-card px-4 py-3 text-base text-navy focus:outline-none focus:ring-2 focus:ring-aqua/40"
+          >
+            {serviceCategories.map((cat) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.label}
+              </option>
+            ))}
+          </select>
+        </div>
 
         {/* Left Sidebar + Right Content */}
         <div className="mt-16 grid md:grid-cols-4 lg:grid-cols-5 gap-6">

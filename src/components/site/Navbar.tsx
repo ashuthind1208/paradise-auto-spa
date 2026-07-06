@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FiPhone, FiMenu, FiX } from "react-icons/fi";
-import logoImage from "@/assets/photos/unnamed.webp";
+import logoImage from "@/assets/logo.png";
 
 const links = [
   { href: "#services", label: "Services" },
