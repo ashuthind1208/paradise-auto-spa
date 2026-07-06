@@ -29,17 +29,13 @@ export function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass shadow-[var(--shadow-card)]" : "bg-transparent"
+        scrolled ? "bg-white shadow-[var(--shadow-card)] border-b border-border" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto max-w-7xl px-5 lg:px-8 h-20 md:h-24 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-3 group">
-          <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-white border border-border shadow-[var(--shadow-soft)] overflow-hidden group-hover:scale-110 transition-transform">
+      <div className="mt-3 mx-auto max-w-7xl px-5 lg:px-8 h-20 md:h-24 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-3 group mt-5 md:mt-1">
+          <div className="w-[4.5rem] h-[4.5rem] md:w-24 md:h-24 rounded-xl bg-white border border-border shadow-[var(--shadow-soft)] overflow-hidden group-hover:scale-110 transition-transform">
             <img src={logoImage} alt="Paradise Auto Spa logo" className="w-full h-full object-cover" />
-          </div>
-          <div className="leading-tight">
-            <div className="font-display font-bold text-navy text-2xl md:text-3xl">Paradise</div>
-            <div className="text-xs md:text-sm uppercase tracking-[0.2em] text-muted-foreground">Auto Spa</div>
           </div>
         </a>
 
